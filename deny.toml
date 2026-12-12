@@ -7,6 +7,14 @@ all-features = true
 [advisories]
 # Fail on any crate with a security advisory or an unmaintained warning.
 # Add an entry here only with a comment explaining the exposure and the plan.
+ignore = [
+    # chrono is unmaintained (announced 2026-11) and has no maintained
+    # release to move to. The advisory names no vulnerability. The
+    # tinyconnectors crate uses it for RFC 3339 parsing, a date stamp in
+    # trigger archives and the task window. Plan: move those uses to a
+    # maintained date crate and drop this entry.
+    { id = "RUSTSEC-2026-0543", reason = "unmaintained, no vulnerability; direct use to be replaced" },
+]
 
 [licenses]
 # Licenses accepted for this crate and its dependencies. Keep GPL-3.0-only for
